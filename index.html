@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SetList Metronome</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎵 SetList Metronome</h1>
+            <p class="subtitle">Store & play songs with their BPMs</p>
+        </header>
+
+        <main>
+            <!-- Song Management Section -->
+            <section class="section">
+                <h2>Add New Song</h2>
+                <div class="form-group">
+                    <input 
+                        type="text" 
+                        id="songNameInput" 
+                        placeholder="Song name" 
+                        class="input-field"
+                    >
+                    <input 
+                        type="number" 
+                        id="bpmInput" 
+                        placeholder="BPM" 
+                        min="20" 
+                        max="300" 
+                        class="input-field"
+                    >
+                    <button id="addBtn" class="btn btn-primary">Add Song</button>
+                </div>
+            </section>
+
+            <!-- Song List Section -->
+            <section class="section">
+                <h2>Your Songs</h2>
+                <div id="songsList" class="songs-list">
+                    <p class="empty-state">No songs yet. Add one to get started!</p>
+                </div>
+            </section>
+
+            <!-- Metronome Player Section -->
+            <section class="section player-section">
+                <div class="player-display">
+                    <div class="current-song">
+                        <p id="currentSongName" class="song-name">Select a song</p>
+                        <div class="bpm-display">
+                            <span id="currentBPM" class="bpm-value">--</span>
+                            <span class="bpm-label">BPM</span>
+                        </div>
+                    </div>
+                    <div class="beat-indicator" id="beatIndicator"></div>
+                </div>
+
+                <div class="player-controls">
+                    <button id="playPauseBtn" class="btn btn-toggle" aria-label="Play">
+                        <svg id="playPauseIcon" class="control-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path class="icon-play" d="M8 6.5L18 12L8 17.5V6.5Z"></path>
+                            <g class="icon-pause">
+                                <rect x="7" y="6" width="4" height="12" rx="1"></rect>
+                                <rect x="13" y="6" width="4" height="12" rx="1"></rect>
+                            </g>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="tempo-adjustment">
+                    <label for="tempoSlider">Adjust Tempo:</label>
+                    <input 
+                        type="range" 
+                        id="tempoSlider" 
+                        min="20" 
+                        max="300" 
+                        value="120" 
+                        class="slider"
+                    >
+                    <span id="sliderValue">120</span>
+                </div>
+
+                <div class="tap-tempo-section">
+                    <button id="tapTempoBtn" class="btn btn-tap">Tap Tempo</button>
+                    <p class="tap-hint">Tap repeatedly to set BPM</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Created by Daniel Tang, with ❤️ for live musicians</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
